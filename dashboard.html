@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>企業財報與營運多維度戰情室 (統一超 2912) | 林紀頡 (Sam Lin)</title>
-  <meta name="description" content="企業財報與營運多維度戰情室 (Web BI Dashboard)，以統一超 (2912) 2024–2025 近 8 季公開合併財報作為示範，支援切片篩選與 CSV/Excel 資料匯入。">
+  <title>企業財報與營運多維度戰情室 (研華 2395) | 林紀頡 (Sam Lin)</title>
+  <meta name="description" content="企業財報與營運多維度戰情室 (Web BI Dashboard)，以智慧醫療與工業物聯網領導廠研華 (2395) 2024–2025 近 8 季公開合併財報作為示範，支援切片篩選與 CSV/Excel 資料匯入。">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' }</script>
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -59,7 +59,7 @@
           企業財報與營運多維度戰情室 <span class="text-indigo-600 dark:text-indigo-400">(Web BI)</span>
         </h1>
         <p id="subtitleCompany" class="text-sm text-slate-500 dark:text-slate-400 mt-1">
-          分析標的：<strong>統一超 (2912)</strong>｜期間：2024 Q1 – 2025 Q4（近 8 季合併財報）｜單位：新台幣億元
+          分析標的：<strong>研華 (2395)</strong>（智慧醫療 × 工業物聯網代表廠）｜期間：2024 Q1 – 2025 Q4（近 8 季合併財報）｜單位：新台幣億元
         </p>
       </div>
       <div class="no-print flex flex-wrap gap-2">
@@ -78,10 +78,10 @@
 
     <!-- (1) 頂部資料來源與商業應用聲明橫幅 -->
     <section id="sourceBanner" class="rounded-2xl p-4 md:p-5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/80 text-xs md:text-sm leading-relaxed text-amber-950 dark:text-amber-100">
-      📊 本戰情室目前採用<strong>統一超 (2912) 公開財報資訊</strong>作為商業分析與作品集展示範例（引用來源：
+      📊 本戰情室目前採用<strong>研華 (2395) 公開財報資訊</strong>作為商業分析與作品集展示範例（引用來源：
       <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">公開資訊觀測站</a> ｜
-      <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">Goodinfo 財報明細</a> ｜
-      <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">財報狗</a>）。
+      <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2395" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">Goodinfo 財報明細</a> ｜
+      <a href="https://statementdog.com/analysis/2395" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">財報狗</a>）。
       本系統採資料與介面分離設計，未來應用於自家公司時，僅需點擊「匯入本公司資料」替換為內部 CSV/Excel，即可 3 秒轉換為專屬營運看板！
     </section>
 
@@ -131,7 +131,7 @@
 
       <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
         <h2 class="text-base font-bold mb-1">各季度「毛利率 (%) 與營益率 (%)」趨勢圖</h2>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">檢視商品結構與營業費用控管效益</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">檢視產品組合定價力與營業費用控管效益</p>
         <div class="h-72"><canvas id="marginChart"></canvas></div>
       </div>
     </section>
@@ -165,8 +165,8 @@
       <p id="tableNote" class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
         ※ 表格註記：資料期間 2024 Q1 – 2025 Q4，金額單位為新台幣億元（營業收入係依公開毛利額與毛利率換算並與年度公告合併營收核對，尾差屬四捨五入）。引用來源：
         <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-500">台灣證券交易所 公開資訊觀測站 (MOPS)</a> ｜
-        <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-500">Goodinfo! (2912)</a> ｜
-        <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-500">財報狗 (2912)</a>。
+        <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2395" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-500">Goodinfo! (2395)</a> ｜
+        <a href="https://statementdog.com/analysis/2395" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-500">財報狗 (2395)</a>。
       </p>
     </section>
 
@@ -178,8 +178,8 @@
       <h3 class="font-bold text-slate-800 dark:text-slate-200">完整參考與引用出處（公開查核連結）</h3>
       <ul class="space-y-1.5 list-disc list-inside">
         <li>台灣證券交易所 公開資訊觀測站 (MOPS)：<a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">https://mops.twse.com.tw/</a></li>
-        <li>Goodinfo! 台灣股市資訊網 — 統一超 (2912) 季報損益表：<a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912</a></li>
-        <li>財報狗 — 統一超 (2912) 財務分析頁：<a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">https://statementdog.com/analysis/2912</a></li>
+        <li>Goodinfo! 台灣股市資訊網 — 研華 (2395) 季報損益表：<a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2395" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2395</a></li>
+        <li>財報狗 — 研華 (2395) 財務分析頁：<a href="https://statementdog.com/analysis/2395" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">https://statementdog.com/analysis/2395</a></li>
       </ul>
       <p class="pt-2 text-[11px] text-slate-500 dark:text-slate-500">
         免責聲明：本頁面係萬能科技大學《商業軟體應用》課程之商業數據分析與作品集展示用途，非屬任何投資建議。© 2026 林紀頡 (Sam Lin).
@@ -190,16 +190,16 @@
   <script>
     lucide.createIcons();
 
-    // 統一超 (2912) 2024–2025 近 8 季公開合併財報（單位：新台幣億元）
+    // 研華 (2395) 2024–2025 近 8 季公開合併財報（單位：新台幣億元）
     const DEMO_DATA = [
-      { year: 2024, quarter: 'Q1', revenue: 810.62, grossProfit: 274.80, opIncome: 36.52, netIncome: 34.38, grossMargin: 33.90, opMargin: 4.50 },
-      { year: 2024, quarter: 'Q2', revenue: 828.39, grossProfit: 283.89, opIncome: 36.69, netIncome: 39.50, grossMargin: 34.27, opMargin: 4.43 },
-      { year: 2024, quarter: 'Q3', revenue: 878.86, grossProfit: 299.34, opIncome: 36.96, netIncome: 34.95, grossMargin: 34.06, opMargin: 4.21 },
-      { year: 2024, quarter: 'Q4', revenue: 861.44, grossProfit: 296.25, opIncome: 29.56, netIncome: 28.59, grossMargin: 34.39, opMargin: 3.43 },
-      { year: 2025, quarter: 'Q1', revenue: 846.39, grossProfit: 287.35, opIncome: 36.20, netIncome: 34.02, grossMargin: 33.95, opMargin: 4.28 },
-      { year: 2025, quarter: 'Q2', revenue: 873.69, grossProfit: 300.81, opIncome: 38.75, netIncome: 36.66, grossMargin: 34.43, opMargin: 4.43 },
-      { year: 2025, quarter: 'Q3', revenue: 889.26, grossProfit: 311.33, opIncome: 37.87, netIncome: 33.81, grossMargin: 35.01, opMargin: 4.26 },
-      { year: 2025, quarter: 'Q4', revenue: 897.92, grossProfit: 305.92, opIncome: 26.49, netIncome: 28.84, grossMargin: 34.07, opMargin: 2.95 }
+      { year: 2024, quarter: 'Q1', revenue: 138.80, grossProfit: 55.48, opIncome: 19.17, netIncome: 19.69, grossMargin: 39.97, opMargin: 13.82 },
+      { year: 2024, quarter: 'Q2', revenue: 146.44, grossProfit: 59.31, opIncome: 21.66, netIncome: 21.09, grossMargin: 40.50, opMargin: 14.79 },
+      { year: 2024, quarter: 'Q3', revenue: 149.47, grossProfit: 61.73, opIncome: 24.52, netIncome: 22.50, grossMargin: 41.30, opMargin: 16.40 },
+      { year: 2024, quarter: 'Q4', revenue: 163.16, grossProfit: 67.24, opIncome: 25.14, netIncome: 25.60, grossMargin: 41.21, opMargin: 15.41 },
+      { year: 2025, quarter: 'Q1', revenue: 173.53, grossProfit: 70.28, opIncome: 29.24, netIncome: 26.91, grossMargin: 40.50, opMargin: 16.85 },
+      { year: 2025, quarter: 'Q2', revenue: 178.37, grossProfit: 71.33, opIncome: 31.23, netIncome: 19.70, grossMargin: 39.99, opMargin: 17.51 },
+      { year: 2025, quarter: 'Q3', revenue: 177.72, grossProfit: 69.08, opIncome: 27.08, netIncome: 27.46, grossMargin: 38.87, opMargin: 15.24 },
+      { year: 2025, quarter: 'Q4', revenue: 179.21, grossProfit: 71.29, opIncome: 28.11, netIncome: 30.94, grossMargin: 39.78, opMargin: 15.69 }
     ];
 
     let activeData = DEMO_DATA.map(d => ({ ...d }));
@@ -217,16 +217,16 @@
       const subtitle = document.getElementById('subtitleCompany');
       if (isCustomData) {
         banner.className = 'rounded-2xl p-4 md:p-5 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs md:text-sm leading-relaxed text-indigo-950 dark:text-indigo-100';
-        banner.innerHTML = '🏢 <strong>目前顯示：使用者自行匯入之企業內部營運資料</strong>（點擊上方「切回上市櫃示範財報」可還原統一超 2912 公開範例）。';
+        banner.innerHTML = '🏢 <strong>目前顯示：使用者自行匯入之企業內部營運資料</strong>（點擊上方「切回上市櫃示範財報」可還原研華 2395 公開範例）。';
         subtitle.innerHTML = '分析標的：<strong>使用者自訂企業資料</strong>｜共 ' + activeData.length + ' 筆季度紀錄';
       } else {
         banner.className = 'rounded-2xl p-4 md:p-5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/80 text-xs md:text-sm leading-relaxed text-amber-950 dark:text-amber-100';
-        banner.innerHTML = `📊 本戰情室目前採用<strong>統一超 (2912) 公開財報資訊</strong>作為商業分析與作品集展示範例（引用來源：
+        banner.innerHTML = `📊 本戰情室目前採用<strong>研華 (2395) 公開財報資訊</strong>作為商業分析與作品集展示範例（引用來源：
           <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">公開資訊觀測站</a> ｜
-          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">Goodinfo 財報明細</a> ｜
-          <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">財報狗</a>）。
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2395" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">Goodinfo 財報明細</a> ｜
+          <a href="https://statementdog.com/analysis/2395" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">財報狗</a>）。
           本系統採資料與介面分離設計，未來應用於自家公司時，僅需點擊「匯入本公司資料」替換為內部 CSV/Excel，即可 3 秒轉換為專屬營運看板！`;
-        subtitle.innerHTML = '分析標的：<strong>統一超 (2912)</strong>｜期間：2024 Q1 – 2025 Q4（近 8 季合併財報）｜單位：新台幣億元';
+        subtitle.innerHTML = '分析標的：<strong>研華 (2395)</strong>（智慧醫療 × 工業物聯網代表廠）｜期間：2024 Q1 – 2025 Q4（近 8 季合併財報）｜單位：新台幣億元';
       }
     }
 
@@ -278,7 +278,6 @@
       document.getElementById('kpiGm').textContent = `${fmt(avgGm)}%`;
       document.getElementById('kpiNi').textContent = `NT$ ${fmt(totalNi)} 億`;
 
-      // 若篩選 2025 且有 2024 資料則顯示 YoY
       const prevYearRows = selectedYear === '2025'
         ? activeData.filter(d => d.year === 2024 && (selectedQuarter === 'ALL' || d.quarter === selectedQuarter))
         : [];
@@ -299,7 +298,6 @@
         document.getElementById('kpiNiSub').textContent = `平均單季 ${rows.length ? fmt(totalNi / rows.length) : '0.00'} 億`;
       }
 
-      // 樞紐表（含年度小計）
       const tbody = document.getElementById('pivotBody');
       tbody.innerHTML = '';
       const byYear = {};
@@ -343,7 +341,6 @@
         tbody.appendChild(subTr);
       });
 
-      // 圖表
       const labels = rows.map(r => `${r.year} ${r.quarter}`);
       const dark = isDark();
       const textColor = dark ? '#cbd5e1' : '#334155';
@@ -382,8 +379,8 @@
           plugins: { legend: { labels: { color: textColor } } },
           scales: {
             x: { ticks: { color: textColor }, grid: { display: false } },
-            y: { position: 'left', ticks: { color: textColor }, grid: { color: gridColor }, suggestedMin: 700 },
-            y1: { position: 'right', ticks: { color: textColor }, grid: { display: false }, suggestedMin: 20 }
+            y: { position: 'left', ticks: { color: textColor }, grid: { color: gridColor }, suggestedMin: 100 },
+            y1: { position: 'right', ticks: { color: textColor }, grid: { display: false }, suggestedMin: 12 }
           }
         }
       });
@@ -430,7 +427,6 @@
       });
     }
 
-    // 下載標準 CSV 範本
     document.getElementById('downloadTplBtn').addEventListener('click', () => {
       const header = 'year,quarter,revenue,grossProfit,opIncome,netIncome,grossMargin,opMargin\n';
       const lines = DEMO_DATA.map(d => `${d.year},${d.quarter},${d.revenue},${d.grossProfit},${d.opIncome},${d.netIncome},${d.grossMargin},${d.opMargin}`).join('\n');
@@ -441,7 +437,6 @@
       a.click();
     });
 
-    // 匯入自有 CSV / Excel (SheetJS)
     document.getElementById('fileUpload').addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -483,7 +478,6 @@
       e.target.value = '';
     });
 
-    // 切回示範財報
     document.getElementById('resetDemoBtn').addEventListener('click', () => {
       activeData = DEMO_DATA.map(d => ({ ...d }));
       isCustomData = false;
@@ -494,7 +488,6 @@
       renderDashboard();
     });
 
-    // 主題切換
     const themeToggleBtn = document.getElementById('themeToggle');
     const sunIcon = document.getElementById('sunIcon');
     const moonIcon = document.getElementById('moonIcon');
