@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>企業財報與營運多維度戰情室 (統一超 2912) | 林紀頡 (Sam Lin)</title>
+  <meta name="description" content="企業財報與營運多維度戰情室 (Web BI Dashboard)，以統一超 (2912) 2024–2025 近 8 季公開合併財報作為示範，支援切片篩選與 CSV/Excel 資料匯入。">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { darkMode: 'class' }</script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <style>
+    * { transition: background-color 0.25s ease, border-color 0.25s ease; }
+    @media print {
+      header .no-print, .no-print { display: none !important; }
+      body { background: white !important; color: #0f172a !important; }
+      .print-show { display: block !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen font-sans">
+
+  <!-- 導航列 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="no-print inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
+        </a>
+        <span class="no-print text-slate-300 dark:text-slate-700">|</span>
+        <span class="text-sm font-bold bg-gradient-to-r from-amber-500 to-indigo-600 bg-clip-text text-transparent">
+          企業財報與營運多維度戰情室
+        </span>
+      </div>
+      <div class="no-print flex items-center gap-2">
+        <a href="industry.html" class="hidden md:inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:text-indigo-600">產業分析</a>
+        <a href="calculator.html" class="hidden md:inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:text-indigo-600">損益試算</a>
+        <a href="pitch.html" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-700">
+          <i data-lucide="presentation" class="w-3.5 h-3.5"></i> 策略簡報
+        </a>
+        <button onclick="window.print()" title="列印 / 匯出 PDF" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+        </button>
+        <button id="themeToggle" title="切換深淺色模式" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4 hidden"></i>
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 py-8 space-y-6">
+
+    <!-- 標題與匯入工具列 -->
+    <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">
+          企業財報與營運多維度戰情室 <span class="text-indigo-600 dark:text-indigo-400">(Web BI)</span>
+        </h1>
+        <p id="subtitleCompany" class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+          分析標的：<strong>統一超 (2912)</strong>｜期間：2024 Q1 – 2025 Q4（近 8 季合併財報）｜單位：新台幣億元
+        </p>
+      </div>
+      <div class="no-print flex flex-wrap gap-2">
+        <button id="downloadTplBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400">
+          📥 下載標準資料範本 (.csv)
+        </button>
+        <label class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">
+          📂 匯入本公司資料 (.csv / .xlsx)
+          <input id="fileUpload" type="file" accept=".csv,.xlsx,.xls" class="hidden">
+        </label>
+        <button id="resetDemoBtn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600">
+          🔄 切回上市櫃示範財報
+        </button>
+      </div>
+    </section>
+
+    <!-- (1) 頂部資料來源與商業應用聲明橫幅 -->
+    <section id="sourceBanner" class="rounded-2xl p-4 md:p-5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/80 text-xs md:text-sm leading-relaxed text-amber-950 dark:text-amber-100">
+      📊 本戰情室目前採用<strong>統一超 (2912) 公開財報資訊</strong>作為商業分析與作品集展示範例（引用來源：
+      <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">公開資訊觀測站</a> ｜
+      <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">Goodinfo 財報明細</a> ｜
+      <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">財報狗</a>）。
+      本系統採資料與介面分離設計，未來應用於自家公司時，僅需點擊「匯入本公司資料」替換為內部 CSV/Excel，即可 3 秒轉換為專屬營運看板！
+    </section>
+
+    <!-- 互動切片器列 (Interactive Slicers) -->
+    <section class="no-print bg-white dark:bg-slate-800/80 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 shadow-sm flex flex-wrap items-center gap-6">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">年度篩選：</span>
+        <div id="yearSlicer" class="flex flex-wrap gap-1.5"></div>
+      </div>
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="text-xs font-bold text-slate-500 dark:text-slate-400">季度篩選：</span>
+        <div id="quarterSlicer" class="flex flex-wrap gap-1.5"></div>
+      </div>
+    </section>
+
+    <!-- 頂部 4 張動態財務 KPI 卡片 -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">累計營業收入</p>
+        <p id="kpiRev" class="text-2xl font-extrabold mt-1.5">-</p>
+        <p id="kpiRevSub" class="text-xs mt-1 text-slate-500">-</p>
+      </div>
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">累計營業毛利</p>
+        <p id="kpiGp" class="text-2xl font-extrabold mt-1.5 text-indigo-600 dark:text-indigo-400">-</p>
+        <p id="kpiGpSub" class="text-xs mt-1 text-slate-500">-</p>
+      </div>
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">平均毛利率 (%)</p>
+        <p id="kpiGm" class="text-2xl font-extrabold mt-1.5 text-cyan-600 dark:text-cyan-400">-</p>
+        <p id="kpiGmSub" class="text-xs mt-1 text-slate-500">-</p>
+      </div>
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">累計稅後淨利</p>
+        <p id="kpiNi" class="text-2xl font-extrabold mt-1.5 text-emerald-600 dark:text-emerald-400">-</p>
+        <p id="kpiNiSub" class="text-xs mt-1 text-slate-500">-</p>
+      </div>
+    </section>
+
+    <!-- 兩張聯動互動圖表 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <h2 class="text-base font-bold mb-1">季度「營業收入 vs. 稅後淨利」雙軸複合圖</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">長條：營業收入（左軸）｜折線：稅後淨利（右軸），單位：億元</p>
+        <div class="h-72"><canvas id="comboChart"></canvas></div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <h2 class="text-base font-bold mb-1">各季度「毛利率 (%) 與營益率 (%)」趨勢圖</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">檢視商品結構與營業費用控管效益</p>
+        <div class="h-72"><canvas id="marginChart"></canvas></div>
+      </div>
+    </section>
+
+    <!-- 動態季度財務樞紐對照表 -->
+    <section class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <h2 class="text-base font-bold flex items-center gap-2">
+          <i data-lucide="table-2" class="w-4 h-4 text-indigo-500"></i> 動態季度財務樞紐對照表
+        </h2>
+        <span id="unitLabel" class="text-xs text-slate-500 dark:text-slate-400">金額單位：新台幣億元</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-right border-collapse">
+          <thead>
+            <tr class="border-b-2 border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 uppercase">
+              <th class="py-3 px-3 text-left">年度 / 季度</th>
+              <th class="py-3 px-3">營業收入</th>
+              <th class="py-3 px-3">營業毛利</th>
+              <th class="py-3 px-3">毛利率 (%)</th>
+              <th class="py-3 px-3">營業利益</th>
+              <th class="py-3 px-3">營益率 (%)</th>
+              <th class="py-3 px-3">稅後淨利</th>
+              <th class="py-3 px-3">營收佔比</th>
+            </tr>
+          </thead>
+          <tbody id="pivotBody" class="divide-y divide-slate-100 dark:divide-slate-700/60"></tbody>
+        </table>
+      </div>
+      <!-- (2) 財務樞紐對照表正下方「表格註記」 -->
+      <p id="tableNote" class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+        ※ 表格註記：資料期間 2024 Q1 – 2025 Q4，金額單位為新台幣億元（營業收入係依公開毛利額與毛利率換算並與年度公告合併營收核對，尾差屬四捨五入）。引用來源：
+        <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-500">台灣證券交易所 公開資訊觀測站 (MOPS)</a> ｜
+        <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-500">Goodinfo! (2912)</a> ｜
+        <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer" class="underline hover:text-indigo-500">財報狗 (2912)</a>。
+      </p>
+    </section>
+
+  </main>
+
+  <!-- (3) 網頁頁尾「完整參考與引用出處區塊」 -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/80 py-8 mt-8">
+    <div class="max-w-7xl mx-auto px-6 space-y-3 text-xs text-slate-600 dark:text-slate-400">
+      <h3 class="font-bold text-slate-800 dark:text-slate-200">完整參考與引用出處（公開查核連結）</h3>
+      <ul class="space-y-1.5 list-disc list-inside">
+        <li>台灣證券交易所 公開資訊觀測站 (MOPS)：<a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">https://mops.twse.com.tw/</a></li>
+        <li>Goodinfo! 台灣股市資訊網 — 統一超 (2912) 季報損益表：<a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912</a></li>
+        <li>財報狗 — 統一超 (2912) 財務分析頁：<a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">https://statementdog.com/analysis/2912</a></li>
+      </ul>
+      <p class="pt-2 text-[11px] text-slate-500 dark:text-slate-500">
+        免責聲明：本頁面係萬能科技大學《商業軟體應用》課程之商業數據分析與作品集展示用途，非屬任何投資建議。© 2026 林紀頡 (Sam Lin).
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    // 統一超 (2912) 2024–2025 近 8 季公開合併財報（單位：新台幣億元）
+    const DEMO_DATA = [
+      { year: 2024, quarter: 'Q1', revenue: 810.62, grossProfit: 274.80, opIncome: 36.52, netIncome: 34.38, grossMargin: 33.90, opMargin: 4.50 },
+      { year: 2024, quarter: 'Q2', revenue: 828.39, grossProfit: 283.89, opIncome: 36.69, netIncome: 39.50, grossMargin: 34.27, opMargin: 4.43 },
+      { year: 2024, quarter: 'Q3', revenue: 878.86, grossProfit: 299.34, opIncome: 36.96, netIncome: 34.95, grossMargin: 34.06, opMargin: 4.21 },
+      { year: 2024, quarter: 'Q4', revenue: 861.44, grossProfit: 296.25, opIncome: 29.56, netIncome: 28.59, grossMargin: 34.39, opMargin: 3.43 },
+      { year: 2025, quarter: 'Q1', revenue: 846.39, grossProfit: 287.35, opIncome: 36.20, netIncome: 34.02, grossMargin: 33.95, opMargin: 4.28 },
+      { year: 2025, quarter: 'Q2', revenue: 873.69, grossProfit: 300.81, opIncome: 38.75, netIncome: 36.66, grossMargin: 34.43, opMargin: 4.43 },
+      { year: 2025, quarter: 'Q3', revenue: 889.26, grossProfit: 311.33, opIncome: 37.87, netIncome: 33.81, grossMargin: 35.01, opMargin: 4.26 },
+      { year: 2025, quarter: 'Q4', revenue: 897.92, grossProfit: 305.92, opIncome: 26.49, netIncome: 28.84, grossMargin: 34.07, opMargin: 2.95 }
+    ];
+
+    let activeData = DEMO_DATA.map(d => ({ ...d }));
+    let isCustomData = false;
+    let selectedYear = 'ALL';
+    let selectedQuarter = 'ALL';
+    let comboChart = null;
+    let marginChart = null;
+
+    const isDark = () => document.documentElement.classList.contains('dark');
+    const fmt = (n, d = 2) => Number(n).toLocaleString('zh-TW', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    function updateBanner() {
+      const banner = document.getElementById('sourceBanner');
+      const subtitle = document.getElementById('subtitleCompany');
+      if (isCustomData) {
+        banner.className = 'rounded-2xl p-4 md:p-5 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800 text-xs md:text-sm leading-relaxed text-indigo-950 dark:text-indigo-100';
+        banner.innerHTML = '🏢 <strong>目前顯示：使用者自行匯入之企業內部營運資料</strong>（點擊上方「切回上市櫃示範財報」可還原統一超 2912 公開範例）。';
+        subtitle.innerHTML = '分析標的：<strong>使用者自訂企業資料</strong>｜共 ' + activeData.length + ' 筆季度紀錄';
+      } else {
+        banner.className = 'rounded-2xl p-4 md:p-5 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/80 text-xs md:text-sm leading-relaxed text-amber-950 dark:text-amber-100';
+        banner.innerHTML = `📊 本戰情室目前採用<strong>統一超 (2912) 公開財報資訊</strong>作為商業分析與作品集展示範例（引用來源：
+          <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">公開資訊觀測站</a> ｜
+          <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2912" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">Goodinfo 財報明細</a> ｜
+          <a href="https://statementdog.com/analysis/2912" target="_blank" rel="noopener noreferrer" class="underline font-semibold hover:text-indigo-600 dark:hover:text-indigo-300">財報狗</a>）。
+          本系統採資料與介面分離設計，未來應用於自家公司時，僅需點擊「匯入本公司資料」替換為內部 CSV/Excel，即可 3 秒轉換為專屬營運看板！`;
+        subtitle.innerHTML = '分析標的：<strong>統一超 (2912)</strong>｜期間：2024 Q1 – 2025 Q4（近 8 季合併財報）｜單位：新台幣億元';
+      }
+    }
+
+    function renderSlicers() {
+      const years = ['ALL', ...Array.from(new Set(activeData.map(d => String(d.year)))).sort()];
+      const yearWrap = document.getElementById('yearSlicer');
+      yearWrap.innerHTML = '';
+      years.forEach(y => {
+        const btn = document.createElement('button');
+        btn.textContent = y === 'ALL' ? '全部年度' : y;
+        btn.className = selectedYear === y
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600';
+        btn.onclick = () => { selectedYear = y; renderSlicers(); renderDashboard(); };
+        yearWrap.appendChild(btn);
+      });
+
+      const quarters = ['ALL', 'Q1', 'Q2', 'Q3', 'Q4'];
+      const qWrap = document.getElementById('quarterSlicer');
+      qWrap.innerHTML = '';
+      quarters.forEach(q => {
+        const btn = document.createElement('button');
+        btn.textContent = q === 'ALL' ? '全部季度' : q;
+        btn.className = selectedQuarter === q
+          ? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-500 text-white'
+          : 'px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600';
+        btn.onclick = () => { selectedQuarter = q; renderSlicers(); renderDashboard(); };
+        qWrap.appendChild(btn);
+      });
+    }
+
+    function getFiltered() {
+      return activeData
+        .filter(d => (selectedYear === 'ALL' || String(d.year) === selectedYear) &&
+                     (selectedQuarter === 'ALL' || d.quarter === selectedQuarter))
+        .sort((a, b) => a.year - b.year || a.quarter.localeCompare(b.quarter));
+    }
+
+    function renderDashboard() {
+      const rows = getFiltered();
+      const totalRev = rows.reduce((s, r) => s + r.revenue, 0);
+      const totalGp = rows.reduce((s, r) => s + r.grossProfit, 0);
+      const totalNi = rows.reduce((s, r) => s + r.netIncome, 0);
+      const avgGm = totalRev > 0 ? (totalGp / totalRev) * 100 : 0;
+      const avgNm = totalRev > 0 ? (totalNi / totalRev) * 100 : 0;
+
+      document.getElementById('kpiRev').textContent = `NT$ ${fmt(totalRev)} 億`;
+      document.getElementById('kpiGp').textContent = `NT$ ${fmt(totalGp)} 億`;
+      document.getElementById('kpiGm').textContent = `${fmt(avgGm)}%`;
+      document.getElementById('kpiNi').textContent = `NT$ ${fmt(totalNi)} 億`;
+
+      // 若篩選 2025 且有 2024 資料則顯示 YoY
+      const prevYearRows = selectedYear === '2025'
+        ? activeData.filter(d => d.year === 2024 && (selectedQuarter === 'ALL' || d.quarter === selectedQuarter))
+        : [];
+      if (prevYearRows.length > 0) {
+        const pRev = prevYearRows.reduce((s, r) => s + r.revenue, 0);
+        const pGp = prevYearRows.reduce((s, r) => s + r.grossProfit, 0);
+        const pNi = prevYearRows.reduce((s, r) => s + r.netIncome, 0);
+        const pGm = pRev > 0 ? (pGp / pRev) * 100 : 0;
+        const pct = (c, p) => p ? `${c >= p ? '▲' : '▼'} ${fmt(Math.abs((c - p) / p * 100))}% YoY` : '-';
+        document.getElementById('kpiRevSub').textContent = pct(totalRev, pRev);
+        document.getElementById('kpiGpSub').textContent = pct(totalGp, pGp);
+        document.getElementById('kpiGmSub').textContent = `${avgGm >= pGm ? '▲' : '▼'} ${fmt(Math.abs(avgGm - pGm))} 個百分點 YoY`;
+        document.getElementById('kpiNiSub').textContent = pct(totalNi, pNi);
+      } else {
+        document.getElementById('kpiRevSub').textContent = `共 ${rows.length} 季合計`;
+        document.getElementById('kpiGpSub').textContent = `平均單季 ${rows.length ? fmt(totalGp / rows.length) : '0.00'} 億`;
+        document.getElementById('kpiGmSub').textContent = `加權平均淨利率 ${fmt(avgNm)}%`;
+        document.getElementById('kpiNiSub').textContent = `平均單季 ${rows.length ? fmt(totalNi / rows.length) : '0.00'} 億`;
+      }
+
+      // 樞紐表（含年度小計）
+      const tbody = document.getElementById('pivotBody');
+      tbody.innerHTML = '';
+      const byYear = {};
+      rows.forEach(r => {
+        if (!byYear[r.year]) byYear[r.year] = [];
+        byYear[r.year].push(r);
+      });
+
+      Object.keys(byYear).sort().forEach(yr => {
+        const yRows = byYear[yr];
+        yRows.forEach(r => {
+          const share = totalRev > 0 ? (r.revenue / totalRev) * 100 : 0;
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50 dark:hover:bg-slate-700/30';
+          tr.innerHTML = `
+            <td class="py-2.5 px-3 text-left font-medium">${r.year} ${r.quarter}</td>
+            <td class="py-2.5 px-3">${fmt(r.revenue)}</td>
+            <td class="py-2.5 px-3">${fmt(r.grossProfit)}</td>
+            <td class="py-2.5 px-3 text-cyan-600 dark:text-cyan-400 font-medium">${fmt(r.grossMargin)}%</td>
+            <td class="py-2.5 px-3">${fmt(r.opIncome)}</td>
+            <td class="py-2.5 px-3">${fmt(r.opMargin)}%</td>
+            <td class="py-2.5 px-3 text-emerald-600 dark:text-emerald-400 font-medium">${fmt(r.netIncome)}</td>
+            <td class="py-2.5 px-3 text-slate-500">${fmt(share, 1)}%</td>`;
+          tbody.appendChild(tr);
+        });
+        const yRev = yRows.reduce((s, r) => s + r.revenue, 0);
+        const yGp = yRows.reduce((s, r) => s + r.grossProfit, 0);
+        const yOi = yRows.reduce((s, r) => s + r.opIncome, 0);
+        const yNi = yRows.reduce((s, r) => s + r.netIncome, 0);
+        const subTr = document.createElement('tr');
+        subTr.className = 'bg-slate-100/80 dark:bg-slate-700/40 font-bold text-slate-900 dark:text-white';
+        subTr.innerHTML = `
+          <td class="py-2.5 px-3 text-left">${yr} 年度小計</td>
+          <td class="py-2.5 px-3">${fmt(yRev)}</td>
+          <td class="py-2.5 px-3">${fmt(yGp)}</td>
+          <td class="py-2.5 px-3">${fmt(yRev ? yGp / yRev * 100 : 0)}%</td>
+          <td class="py-2.5 px-3">${fmt(yOi)}</td>
+          <td class="py-2.5 px-3">${fmt(yRev ? yOi / yRev * 100 : 0)}%</td>
+          <td class="py-2.5 px-3">${fmt(yNi)}</td>
+          <td class="py-2.5 px-3">${fmt(totalRev ? yRev / totalRev * 100 : 0, 1)}%</td>`;
+        tbody.appendChild(subTr);
+      });
+
+      // 圖表
+      const labels = rows.map(r => `${r.year} ${r.quarter}`);
+      const dark = isDark();
+      const textColor = dark ? '#cbd5e1' : '#334155';
+      const gridColor = dark ? 'rgba(148,163,184,0.15)' : 'rgba(148,163,184,0.25)';
+
+      if (comboChart) comboChart.destroy();
+      comboChart = new Chart(document.getElementById('comboChart'), {
+        data: {
+          labels,
+          datasets: [
+            {
+              type: 'bar',
+              label: '營業收入（億元）',
+              data: rows.map(r => r.revenue),
+              backgroundColor: 'rgba(99, 102, 241, 0.78)',
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: '稅後淨利（億元）',
+              data: rows.map(r => r.netIncome),
+              borderColor: '#10b981',
+              backgroundColor: '#10b981',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: textColor } } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { display: false } },
+            y: { position: 'left', ticks: { color: textColor }, grid: { color: gridColor }, suggestedMin: 700 },
+            y1: { position: 'right', ticks: { color: textColor }, grid: { display: false }, suggestedMin: 20 }
+          }
+        }
+      });
+
+      if (marginChart) marginChart.destroy();
+      marginChart = new Chart(document.getElementById('marginChart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '毛利率 (%)',
+              data: rows.map(r => r.grossMargin),
+              borderColor: '#06b6d4',
+              backgroundColor: 'rgba(6, 182, 212, 0.12)',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 4,
+              yAxisID: 'y'
+            },
+            {
+              label: '營益率 (%)',
+              data: rows.map(r => r.opMargin),
+              borderColor: '#f59e0b',
+              backgroundColor: 'rgba(245, 158, 11, 0.12)',
+              borderWidth: 3,
+              tension: 0.3,
+              pointRadius: 4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { labels: { color: textColor } } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { display: false } },
+            y: { position: 'left', ticks: { color: textColor, callback: v => v + '%' }, grid: { color: gridColor } },
+            y1: { position: 'right', ticks: { color: textColor, callback: v => v + '%' }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // 下載標準 CSV 範本
+    document.getElementById('downloadTplBtn').addEventListener('click', () => {
+      const header = 'year,quarter,revenue,grossProfit,opIncome,netIncome,grossMargin,opMargin\n';
+      const lines = DEMO_DATA.map(d => `${d.year},${d.quarter},${d.revenue},${d.grossProfit},${d.opIncome},${d.netIncome},${d.grossMargin},${d.opMargin}`).join('\n');
+      const blob = new Blob(['\uFEFF' + header + lines], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'financial_dashboard_template.csv';
+      a.click();
+    });
+
+    // 匯入自有 CSV / Excel (SheetJS)
+    document.getElementById('fileUpload').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = evt => {
+        try {
+          const wb = XLSX.read(new Uint8Array(evt.target.result), { type: 'array' });
+          const ws = wb.Sheets[wb.SheetNames[0]];
+          const json = XLSX.utils.sheet_to_json(ws);
+          const parsed = json.map(r => {
+            const rev = Number(r.revenue ?? r['營業收入'] ?? 0);
+            const gp = Number(r.grossProfit ?? r['營業毛利'] ?? 0);
+            const oi = Number(r.opIncome ?? r['營業利益'] ?? 0);
+            const ni = Number(r.netIncome ?? r['稅後淨利'] ?? 0);
+            return {
+              year: Number(r.year ?? r['年度'] ?? 2025),
+              quarter: String(r.quarter ?? r['季度'] ?? 'Q1').trim().toUpperCase(),
+              revenue: rev,
+              grossProfit: gp,
+              opIncome: oi,
+              netIncome: ni,
+              grossMargin: Number(r.grossMargin ?? r['毛利率'] ?? (rev ? gp / rev * 100 : 0)),
+              opMargin: Number(r.opMargin ?? r['營益率'] ?? (rev ? oi / rev * 100 : 0))
+            };
+          }).filter(r => r.revenue > 0);
+          if (!parsed.length) throw new Error('無有效資料列');
+          activeData = parsed;
+          isCustomData = true;
+          selectedYear = 'ALL';
+          selectedQuarter = 'ALL';
+          updateBanner();
+          renderSlicers();
+          renderDashboard();
+        } catch (err) {
+          alert('匯入失敗，請確認欄位符合標準範本格式 (year, quarter, revenue, grossProfit, opIncome, netIncome, grossMargin, opMargin)。');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+      e.target.value = '';
+    });
+
+    // 切回示範財報
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      activeData = DEMO_DATA.map(d => ({ ...d }));
+      isCustomData = false;
+      selectedYear = 'ALL';
+      selectedQuarter = 'ALL';
+      updateBanner();
+      renderSlicers();
+      renderDashboard();
+    });
+
+    // 主題切換
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      moonIcon.classList.toggle('hidden', !dark);
+      sunIcon.classList.toggle('hidden', dark);
+      renderDashboard();
+    }
+
+    const startDark = localStorage.getItem('theme') === 'dark' ||
+      (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    updateBanner();
+    renderSlicers();
+    applyTheme(startDark);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = !isDark();
+      localStorage.setItem('theme', next ? 'dark' : 'light');
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>林紀頡 (Sam Lin) | 個人履歷與商業軟體應用作品集</title>
+  <meta name="description" content="林紀頡 (Sam Lin) 的個人履歷網站與期末商業軟體應用作品集。具備資訊科技基礎、醫療院所第一線實務經驗，目前就讀萬能科技大學企業管理系。">
+  <meta property="og:title" content="林紀頡 (Sam Lin) | 個人履歷與商業軟體應用作品集">
+  <meta property="og:description" content="具備資訊科技基礎與醫療院所第一線實務經驗，結合產業趨勢儀表板、損益兩平試算機、企業財報戰情室、互動式簡報與 AI 數位分身。">
+  <meta property="og:url" content="https://970530lin-cmd.github.io/resume/">
+  <meta property="og:type" content="website">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.55), 0 10px 25px -5px rgba(79, 70, 229, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0), 0 14px 30px -5px rgba(124, 58, 237, 0.55); }
+    }
+    .chatbot-fab {
+      animation: pulseGlow 2.6s infinite;
+    }
+    @keyframes typingDot {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+    .typing-dot {
+      animation: typingDot 1.2s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes chatSlideUp {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .chat-open {
+      animation: chatSlideUp 0.22s ease-out forwards;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen font-sans selection:bg-indigo-500 selection:text-white">
+
+  <!-- 導航列 Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="text-xl font-bold tracking-tight bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">
+        Sam Lin
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-6 text-sm font-medium">
+        <a href="#about" class="hover:text-indigo-600 dark:hover:text-indigo-400">關於我</a>
+        <a href="#experience" class="hover:text-indigo-600 dark:hover:text-indigo-400">工作經歷</a>
+        <a href="#education" class="hover:text-indigo-600 dark:hover:text-indigo-400">教育背景</a>
+        <a href="#strengths" class="hover:text-indigo-600 dark:hover:text-indigo-400">核心特質</a>
+        <a href="#projects" class="hover:text-indigo-600 dark:hover:text-indigo-400 text-indigo-600 dark:text-indigo-400 font-semibold">期末專案</a>
+        <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400">聯絡方式</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="pitch.html" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/60">
+          <i data-lucide="presentation" class="w-3.5 h-3.5"></i> 策略簡報
+        </a>
+        <!-- 深淺色模式切換按鈕 -->
+        <button id="themeToggle" title="切換深淺色模式" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+          <i data-lucide="moon" id="moonIcon" class="w-5 h-5 hidden"></i>
+          <i data-lucide="sun" id="sunIcon" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6 pt-24 pb-24 space-y-20">
+
+    <!-- Hero 英雄主視覺區塊 -->
+    <section id="hero" class="pt-10 md:pt-16 pb-6 flex flex-col items-center text-center">
+      <!-- 頭像外框 -->
+      <div class="relative w-28 h-28 md:w-32 md:h-32 mb-6 rounded-full p-1 bg-gradient-to-tr from-indigo-500 via-purple-500 to-pink-500 shadow-lg">
+        <div class="w-full h-full rounded-full overflow-hidden bg-white dark:bg-slate-800 flex items-center justify-center">
+          <i data-lucide="user" class="w-14 h-14 text-indigo-500 dark:text-indigo-400"></i>
+        </div>
+      </div>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        萬能科大企管系・振聲高中資訊科
+      </div>
+
+      <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
+        林紀頡 <span class="bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent">(Sam)</span>
+      </h1>
+
+      <p class="max-w-xl text-base md:text-lg text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
+        具備資訊科技背景與醫療第一線實務經驗。重視團隊溝通、做事踏實且具備高度抗壓性，持續跨域學習管理與數位商業分析。
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="#projects" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-medium shadow-md shadow-indigo-500/20 flex items-center gap-2">
+          <i data-lucide="sparkles" class="w-4 h-4"></i> 瀏覽期末作品集
+        </a>
+        <a href="pitch.html" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-800 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 font-medium flex items-center gap-2">
+          <i data-lucide="play-circle" class="w-4 h-4"></i> 進入策略簡報
+        </a>
+        <a href="mailto:970530lin@gmail.com" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 font-medium flex items-center gap-2">
+          <i data-lucide="mail" class="w-4 h-4"></i> 來信聯繫
+        </a>
+      </div>
+    </section>
+
+    <!-- 關於我 (About Me) -->
+    <section id="about" class="space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <i data-lucide="user-check" class="w-6 h-6 text-indigo-500"></i>
+        <h2 class="text-2xl font-bold">關於我 (About Me)</h2>
+      </div>
+
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 md:p-8 border border-slate-200/80 dark:border-slate-800 shadow-sm leading-relaxed space-y-4 text-slate-600 dark:text-slate-300">
+        <p>
+          你好，我是<strong>林紀頡（Sam）</strong>。畢業於<strong>振聲高中資訊科</strong>，高中期間打下計算機與數位科技的基礎，培養出重視邏輯與實作解決問題的思維。
+        </p>
+        <p>
+          畢業後曾於<strong>亞東醫院擔任醫護員</strong>，在高度要求細心與步調緊湊的醫療現場中，深刻磨練出<strong>高抗壓性、應變反應能力</strong>與<strong>團隊協作配合度</strong>。
+        </p>
+        <p>
+          目前進入<strong>萬能科技大學企業管理系</strong>進修，於《商業軟體應用》課程中將資訊邏輯與企業管理思維結合，打造出一系列互動式商業分析工具——包含<strong>產業趨勢儀表板、損益兩平試算機、企業財報戰情室、全螢幕互動簡報與個人 AI 數位分身</strong>，期望在未來的職場與專案中穩定發揮跨域價值。
+        </p>
+      </div>
+    </section>
+
+    <!-- 工作經歷 (Experience) -->
+    <section id="experience" class="space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <i data-lucide="briefcase" class="w-6 h-6 text-indigo-500"></i>
+        <h2 class="text-2xl font-bold">工作經歷 (Work Experience)</h2>
+      </div>
+
+      <div class="space-y-4">
+        <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100">亞東紀念醫院</h3>
+              <p class="text-indigo-600 dark:text-indigo-400 font-medium">醫護員</p>
+            </div>
+            <span class="inline-flex self-start sm:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
+              任職 3 個月
+            </span>
+          </div>
+          <ul class="list-disc list-inside space-y-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            <li>負責病患安全護送、院內動線移轉與各科室間的行政與物資支援。</li>
+            <li>在步調緊湊的醫院環境中配合醫護團隊，確保醫療流程順暢進行。</li>
+            <li>具備良好的溝通協調能力、高度同理心與在高壓環境下維持穩定的執行力。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 教育背景 (Education) -->
+    <section id="education" class="space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <i data-lucide="graduation-cap" class="w-6 h-6 text-indigo-500"></i>
+        <h2 class="text-2xl font-bold">教育背景 (Education)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 萬能科技大學 -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">就學中</span>
+              <span class="text-xs text-slate-400">大學部</span>
+            </div>
+            <h3 class="text-lg font-bold">萬能科技大學</h3>
+            <p class="text-indigo-600 dark:text-indigo-400 font-medium mt-1">企業管理系</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">學習組織營運、商業軟體應用、財務分析與跨域管理整合能力。</p>
+          </div>
+        </div>
+
+        <!-- 振聲高中 -->
+        <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">畢業</span>
+              <span class="text-xs text-slate-400">高中部</span>
+            </div>
+            <h3 class="text-lg font-bold">振聲高級中學</h3>
+            <p class="text-indigo-600 dark:text-indigo-400 font-medium mt-1">資訊科</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2">奠定資訊科學概論、電腦軟硬體實務與邏輯思維基礎。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心特質與優勢 (Strengths) -->
+    <section id="strengths" class="space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <i data-lucide="shield-check" class="w-6 h-6 text-indigo-500"></i>
+        <h2 class="text-2xl font-bold">核心特質與優勢 (Core Strengths)</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-500 flex items-center justify-center">
+            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-lg">高抗壓與細心負責</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            經由醫院第一線現場磨練，能在步調快速且具壓力的環境下保持冷靜、重視細節並落實每項交付任務。
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-500 flex items-center justify-center">
+            <i data-lucide="laptop" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-lg">資訊基礎與數位素養</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            畢業於資訊科，對電腦軟硬體操作、網路與數位工具上手快速，並具備商業數據視覺化應用潛力。
+          </p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-800/80 p-6 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-500 flex items-center justify-center">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-bold text-lg">跨域學習與團隊溝通</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+            跨越資訊技術、企管思維與醫療實務，善於傾聽與團隊合作，能靈活融入不同的工作型態。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 期末專案展示區 (Final Projects) -->
+    <section id="projects" class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div class="flex items-center gap-3">
+          <i data-lucide="layers" class="w-6 h-6 text-indigo-500"></i>
+          <h2 class="text-2xl font-bold">期末專案作品集 (Final Projects)</h2>
+        </div>
+        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">《商業軟體應用》期末成果・純前端互動式工具</span>
+      </div>
+
+      <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+        延續期中個人履歷網站，進一步整合 4 大互動式商業分析模組與右下角常駐的 <strong>AI 數位履歷分身</strong>，全面展現資料視覺化、財務試算、商業智慧 (BI) 與策略提案能力。
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 專案 1：產業趨勢分析 -->
+        <div class="group bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-indigo-300 dark:hover:border-indigo-700 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                <i data-lucide="trending-up" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">Chart.js 視覺化</span>
+            </div>
+            <h3 class="text-lg font-bold group-hover:text-indigo-600 dark:group-hover:text-indigo-400">
+              台灣智慧醫療產業趨勢儀表板
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              結合過往亞東醫院實務與資訊科背景，呈現 2024–2026 台灣智慧醫療與健康科技市場規模成長趨勢、預估年複合成長率 (CAGR) 與主要代表企業市佔結構分析。
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">折線圖</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">市佔圓餅圖</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">CAGR 指標</span>
+            </div>
+          </div>
+          <a href="industry.html" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700/70 hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-600 text-sm font-semibold text-slate-700 dark:text-slate-200 transition">
+            <span>前往產業分析儀表板</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 專案 2：損益兩平試算機 -->
+        <div class="group bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-emerald-300 dark:hover:border-emerald-700 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <i data-lucide="calculator" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">即時敏感度模擬</span>
+            </div>
+            <h3 class="text-lg font-bold group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
+              商業經營損益兩平 ✕ 獲利敏感度試算機
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              以「健康輕食補給站」微型創業專案為例，提供滑桿即時調整售價、變動成本、固定成本與銷量，動態繪製總營收與總成本交叉圖並自動產出經營決策建議。
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">Break-Even</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">安全邊際</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">動態建議</span>
+            </div>
+          </div>
+          <a href="calculator.html" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700/70 hover:bg-emerald-600 hover:text-white dark:hover:bg-emerald-600 text-sm font-semibold text-slate-700 dark:text-slate-200 transition">
+            <span>開啟損益兩平試算機</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 專案 3：企業財報戰情室 -->
+        <div class="group bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200/80 dark:border-slate-800 shadow-sm hover:shadow-md hover:border-amber-300 dark:hover:border-amber-700 flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Web BI 戰情室</span>
+            </div>
+            <h3 class="text-lg font-bold group-hover:text-amber-600 dark:group-hover:text-amber-400">
+              企業財報與營運多維度戰情室
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+              採用<strong>統一超 (2912)</strong> 2024–2025 近 8 季公開合併財報作為示範，支援年度／季度切片器、財務樞紐表、雙軸複合圖與 SheetJS 匯入自有 CSV/Excel 資料。
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">統一超 2912</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">SheetJS 匯入</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300">公開來源查核</span>
+            </div>
+          </div>
+          <a href="dashboard.html" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-700/70 hover:bg-amber-600 hover:text-white dark:hover:bg-amber-600 text-sm font-semibold text-slate-700 dark:text-slate-200 transition">
+            <span>進入企業財報戰情室</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- 專案 4：互動式商務策略提案網頁簡報 -->
+        <div class="group bg-gradient-to-br from-indigo-50/90 to-purple-50/90 dark:from-indigo-950/50 dark:to-purple-950/40 rounded-2xl p-6 border border-indigo-200 dark:border-indigo-800 shadow-sm hover:shadow-md flex flex-col justify-between gap-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="w-11 h-11 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-sm">
+                <i data-lucide="presentation" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[11px] font-semibold px-2.5 py-1 rounded-full bg-white/80 dark:bg-slate-900/60 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700">6 頁全螢幕簡報</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300">
+              🎨 互動式商務策略提案網頁簡報 (Web Pitch Deck)
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              延續統一超 (2912) 公開財報數據，以麥肯錫／BCG 顧問結構打造 6 頁互動簡報：結論先行 KPI、趨勢圖表洞察、SWOT 四象限、Q1–Q4 行動方案，支援鍵盤翻頁、全螢幕與 PDF 匯出。
+            </p>
+            <div class="flex flex-wrap gap-1.5 pt-1">
+              <span class="text-[11px] px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">鍵盤翻頁</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">全螢幕播放</span>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-white/80 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">匯出 PDF</span>
+            </div>
+          </div>
+          <a href="pitch.html" class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white text-sm font-semibold shadow shadow-indigo-500/20 transition">
+            <span>▶ 進入全螢幕簡報</span>
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- AI 數位分身引導條 -->
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-dashed border-indigo-300 dark:border-indigo-700 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm">🤖 個人 AI 數位履歷分身已上線！</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">點擊右下角懸浮按鈕，快速詢問 Sam 的學經歷、企管專長或一鍵導覽所有期末專案。</p>
+          </div>
+        </div>
+        <button id="openChatFromCard" class="shrink-0 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center gap-1.5">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> 立即對話
+        </button>
+      </div>
+    </section>
+
+    <!-- 聯絡方式 (Contact) -->
+    <section id="contact" class="space-y-6">
+      <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <i data-lucide="send" class="w-6 h-6 text-indigo-500"></i>
+        <h2 class="text-2xl font-bold">聯絡方式 (Contact)</h2>
+      </div>
+
+      <div class="bg-gradient-to-br from-indigo-500 via-indigo-600 to-purple-600 rounded-3xl p-8 md:p-10 text-white shadow-xl">
+        <div class="max-w-xl space-y-4">
+          <h3 class="text-2xl font-bold">期待與您聯繫與交流！</h3>
+          <p class="text-indigo-100 text-sm leading-relaxed">
+            如果您有任何工作機會、專案合作或商業分析交流想法，非常歡迎直接透過 Email 與我聯繫。
+          </p>
+
+          <div class="pt-4 flex flex-col sm:flex-row gap-3 items-start sm:items-center">
+            <a href="mailto:970530lin@gmail.com" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-indigo-600 font-semibold hover:bg-indigo-50 transition shadow">
+              <i data-lucide="mail" class="w-4 h-4"></i> 970530lin@gmail.com
+            </a>
+            <a href="https://github.com/970530lin-cmd/resume" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-medium border border-white/25 transition">
+              <i data-lucide="github" class="w-4 h-4"></i> GitHub 專案倉庫
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>© 2026 林紀頡 (Sam Lin). 萬能科技大學《商業軟體應用》期末專案・網站由 GitHub Pages 託管.</p>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- 個人 AI 數位履歷分身 (Floating Chatbot Widget)            -->
+  <!-- ========================================================= -->
+  <div id="aiChatbotRoot" class="fixed bottom-5 right-5 z-50 flex flex-col items-end">
+    <!-- 聊天視窗 -->
+    <div id="chatWindow" class="hidden w-[calc(100vw-2.5rem)] max-w-[360px] h-[490px] mb-3 rounded-2xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col">
+      <!-- Header -->
+      <div class="px-4 py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
+            <i data-lucide="bot" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="text-sm font-bold leading-tight">Sam 的 AI 數位分身</p>
+            <p class="text-[11px] text-indigo-100 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-300"></span> 線上即時導覽中
+            </p>
+          </div>
+        </div>
+        <button id="closeChatBtn" title="關閉視窗" class="p-1.5 rounded-lg hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- 快速提問膠囊 (Quick Chips) -->
+      <div class="px-3 py-2.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex gap-1.5 overflow-x-auto no-scrollbar">
+        <button data-chip="intro" class="chat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+          📌 請自我介紹
+        </button>
+        <button data-chip="industry" class="chat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+          📊 產業分析專案
+        </button>
+        <button data-chip="pitch" class="chat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+          🎨 策略提案簡報
+        </button>
+        <button data-chip="skills" class="chat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+          💼 企管核心專長
+        </button>
+        <button data-chip="contact" class="chat-chip shrink-0 px-2.5 py-1 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-indigo-400 hover:text-indigo-600 dark:hover:text-indigo-400">
+          📬 如何聯絡你
+        </button>
+      </div>
+
+      <!-- 對話訊息區 -->
+      <div id="chatMessages" class="flex-1 overflow-y-auto p-3.5 space-y-3 text-[13px]"></div>
+
+      <!-- 輸入區 -->
+      <form id="chatForm" class="p-2.5 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex items-center gap-2">
+        <input id="chatInput" type="text" placeholder="輸入問題，例如：損益試算機、財報戰情室..." autocomplete="off"
+          class="flex-1 px-3 py-2 rounded-xl text-xs bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        <button type="submit" title="送出" class="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shrink-0">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- 圓形懸浮按鈕 -->
+    <button id="chatToggleBtn" title="開啟 Sam 的 AI 數位分身"
+      class="chatbot-fab w-14 h-14 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-xl hover:scale-105 transition-transform">
+      <i data-lucide="bot" class="w-7 h-7"></i>
+    </button>
+  </div>
+
+  <!-- 腳本：Lucide 圖標、深淺色主題切換、AI 數位分身 -->
+  <script>
+    lucide.createIcons();
+
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        moonIcon.classList.remove('hidden');
+        sunIcon.classList.add('hidden');
+      } else {
+        document.documentElement.classList.remove('dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      }
+    }
+
+    const prefersDark = localStorage.getItem('theme') === 'dark' ||
+      (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(prefersDark);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = !document.documentElement.classList.contains('dark');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      applyTheme(isDark);
+    });
+
+    // AI 數位履歷分身知識庫與互動邏輯（純前端模擬，免 API Key）
+    const chatWindow = document.getElementById('chatWindow');
+    const chatToggleBtn = document.getElementById('chatToggleBtn');
+    const closeChatBtn = document.getElementById('closeChatBtn');
+    const openChatFromCard = document.getElementById('openChatFromCard');
+    const chatMessages = document.getElementById('chatMessages');
+    const chatForm = document.getElementById('chatForm');
+    const chatInput = document.getElementById('chatInput');
+
+    let welcomed = false;
+
+    const KB = {
+      intro: {
+        text: '你好！我是林紀頡 (Sam) 的 AI 數位分身 😊\n\n• 學歷：萬能科技大學 企業管理系（就學中）、振聲高中 資訊科（畢業）\n• 經歷：亞東紀念醫院 醫護員（3 個月），磨練出高抗壓性與團隊協調力\n• 特色：結合「資訊邏輯＋醫療現場＋企管思維」，已完成 4 項商業軟體應用互動作品集！',
+        links: [
+          { label: '查看期末專案區', href: '#projects' },
+          { label: '▶ 策略提案簡報', href: 'pitch.html' }
+        ]
+      },
+      industry: {
+        text: 'Sam 的「台灣智慧醫療產業趨勢儀表板」結合他在亞東醫院的實務觀察與資訊科背景：\n• 整理 2024–2026 市場規模成長趨勢與預估 CAGR\n• 內建 Chart.js 互動折線圖、主要代表企業市佔圓餅圖與領域比較長條圖！',
+        links: [
+          { label: '📊 開啟產業趨勢儀表板', href: 'industry.html' }
+        ]
+      },
+      calculator: {
+        text: '「商業經營損益兩平 ✕ 獲利敏感度動態試算機」以健康輕食補給站為商業情境：\n• 支援滑桿即時調整售價、單位變動成本、固定成本與銷售量\n• 動態繪製總營收 vs 總成本交叉圖，並自動產生 AI 經營決策建議！',
+        links: [
+          { label: '🧮 開啟損益兩平試算機', href: 'calculator.html' }
+        ]
+      },
+      dashboard: {
+        text: '「企業財報與營運多維度戰情室」採用統一超 (2912) 2024–2025 近 8 季公開合併財報：\n• 支援年度與季度切片器即時重算\n• 附完整 MOPS / Goodinfo / 財報狗超連結\n• 內建 SheetJS，可上傳自家 CSV/Excel 瞬間轉換看板！',
+        links: [
+          { label: '📈 進入企業財報戰情室', href: 'dashboard.html' }
+        ]
+      },
+      pitch: {
+        text: '🎨「互動式商務策略提案網頁簡報 (Web Pitch Deck)」以麥肯錫／BCG 顧問架構設計：\n• 共 6 頁互動投影片：結論先行 KPI、趨勢圖表洞察、SWOT 四象限、Q1–Q4 策略行動方案\n• 支援鍵盤左右鍵翻頁、全螢幕播放與一鍵匯出 PDF！',
+        links: [
+          { label: '▶ 進入全螢幕簡報 (pitch.html)', href: 'pitch.html' },
+          { label: '📈 查看背後財報戰情室', href: 'dashboard.html' }
+        ]
+      },
+      skills: {
+        text: 'Sam 的核心優勢與企管／數位專長：\n1. 高抗壓與細心負責（亞東醫院第一線實務驗證）\n2. 資訊基礎與數位素養（資訊科背景，熟悉工具與前端網頁原型）\n3. 商業數據視覺化（Chart.js 動態圖表、損益敏感度分析、BI 戰情室）\n4. 跨域學習與團隊溝通（串聯技術、醫療與企管思維）',
+        links: [
+          { label: '查看核心特質', href: '#strengths' },
+          { label: '🧮 體驗財務試算工具', href: 'calculator.html' }
+        ]
+      },
+      contact: {
+        text: '歡迎透過以下方式聯繫 Sam（林紀頡）：\n• Email：970530lin@gmail.com\n• GitHub：970530lin-cmd/resume\n期待任何實習、工作機會或商業專案交流！',
+        links: [
+          { label: '✉️ 直接寄信給 Sam', href: 'mailto:970530lin@gmail.com' },
+          { label: '跳至聯絡區塊', href: '#contact' }
+        ]
+      },
+      fallback: {
+        text: '我可以帶你認識 Sam 的背景，或是直接導覽以下 4 項期末專案：\n1. 台灣智慧醫療產業趨勢儀表板\n2. 損益兩平 ✕ 獲利敏感度試算機\n3. 企業財報戰情室（統一超 2912）\n4. 互動式商務策略提案網頁簡報',
+        links: [
+          { label: '📊 產業分析', href: 'industry.html' },
+          { label: '🧮 損益試算', href: 'calculator.html' },
+          { label: '📈 財報戰情室', href: 'dashboard.html' },
+          { label: '🎨 策略簡報', href: 'pitch.html' }
+        ]
+      }
+    };
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function appendMessage(role, text, links = []) {
+      const wrap = document.createElement('div');
+      wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start';
+
+      const bubble = document.createElement('div');
+      bubble.className = role === 'user'
+        ? 'max-w-[82%] px-3.5 py-2 rounded-2xl rounded-br-md bg-indigo-600 text-white leading-relaxed whitespace-pre-line'
+        : 'max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line';
+
+      bubble.innerHTML = escapeHtml(text);
+
+      if (links && links.length > 0) {
+        const btnGroup = document.createElement('div');
+        btnGroup.className = 'flex flex-wrap gap-1.5 mt-2.5 pt-2 border-t border-slate-200/80 dark:border-slate-700';
+        links.forEach(l => {
+          const a = document.createElement('a');
+          a.href = l.href;
+          a.textContent = l.label;
+          a.className = 'inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition';
+          btnGroup.appendChild(a);
+        });
+        bubble.appendChild(btnGroup);
+      }
+
+      wrap.appendChild(bubble);
+      chatMessages.appendChild(wrap);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function showTypingAndReply(replyObj) {
+      const typing = document.createElement('div');
+      typing.className = 'flex justify-start';
+      typing.innerHTML = `
+        <div class="px-3.5 py-2.5 rounded-2xl rounded-bl-md bg-slate-100 dark:bg-slate-800 flex items-center gap-1">
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+          <span class="typing-dot w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+        </div>`;
+      chatMessages.appendChild(typing);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      setTimeout(() => {
+        typing.remove();
+        appendMessage('bot', replyObj.text, replyObj.links);
+      }, 480);
+    }
+
+    function getReply(query) {
+      const q = query.toLowerCase();
+      if (/(介紹|你是誰|sam|林紀頡|背景|學歷|經歷|亞東|振聲)/.test(q)) return KB.intro;
+      if (/(簡報|pitch|deck|策略提案|swot)/.test(q)) return KB.pitch;
+      if (/(財報|戰情室|dashboard|統一超|2912|bi|sheetjs)/.test(q)) return KB.dashboard;
+      if (/(損益|試算|break|兩平|敏感度|calculator|成本|利潤)/.test(q)) return KB.calculator;
+      if (/(產業|醫療|趨勢|cagr|industry|市佔)/.test(q)) return KB.industry;
+      if (/(專長|技能|優勢|特質|企管|資訊)/.test(q)) return KB.skills;
+      if (/(聯絡|email|信箱|聯繫|合作|github|電話)/.test(q)) return KB.contact;
+      return KB.fallback;
+    }
+
+    function openChat() {
+      chatWindow.classList.remove('hidden');
+      chatWindow.classList.add('chat-open');
+      if (!welcomed) {
+        welcomed = true;
+        appendMessage(
+          'bot',
+          '你好！我是林紀頡 (Sam) 的 AI 數位分身，隨時為您介紹 Sam 的企管專業與 4 項期末互動專案成果，想了解什麼呢？',
+          [{ label: '🎨 進入策略簡報', href: 'pitch.html' }]
+        );
+      }
+      setTimeout(() => chatInput.focus(), 120);
+    }
+
+    function toggleChat() {
+      if (chatWindow.classList.contains('hidden')) openChat();
+      else chatWindow.classList.add('hidden');
+    }
+
+    chatToggleBtn.addEventListener('click', toggleChat);
+    closeChatBtn.addEventListener('click', () => chatWindow.classList.add('hidden'));
+    openChatFromCard.addEventListener('click', openChat);
+
+    document.querySelectorAll('.chat-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.chip;
+        appendMessage('user', btn.textContent.trim());
+        showTypingAndReply(KB[key] || KB.fallback);
+      });
+    });
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = chatInput.value.trim();
+      if (!val) return;
+      chatInput.value = '';
+      appendMessage('user', val);
+      showTypingAndReply(getReply(val));
+    });
+  </script>
+</body>
+</html>

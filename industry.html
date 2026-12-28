@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台灣智慧醫療產業趨勢儀表板 | 林紀頡 (Sam Lin)</title>
+  <meta name="description" content="台灣智慧醫療與健康科技產業 2024–2026 趨勢動態視覺化儀表板，包含 CAGR 預估、市場規模成長與企業市佔分析。">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    * { transition: background-color 0.25s ease, border-color 0.25s ease; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100 min-h-screen font-sans">
+
+  <!-- 導航列 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i> 返回首頁
+        </a>
+        <span class="text-slate-300 dark:text-slate-700">|</span>
+        <span class="text-sm font-bold bg-gradient-to-r from-cyan-500 to-indigo-600 bg-clip-text text-transparent">
+          產業趨勢儀表板
+        </span>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="calculator.html" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:text-indigo-600">損益試算</a>
+        <a href="dashboard.html" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 hover:text-indigo-600">財報戰情室</a>
+        <a href="pitch.html" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-medium bg-indigo-600 text-white hover:bg-indigo-700">策略簡報</a>
+        <button id="themeToggle" title="切換深淺色模式" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+          <i data-lucide="moon" id="moonIcon" class="w-4 h-4 hidden"></i>
+          <i data-lucide="sun" id="sunIcon" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 space-y-8">
+    <!-- 標題區塊 -->
+    <section class="bg-gradient-to-br from-slate-900 via-indigo-950 to-cyan-950 rounded-3xl p-7 md:p-10 text-white shadow-xl">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 mb-4">
+        <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+        2024–2026 台灣產業趨勢動態分析
+      </div>
+      <h1 class="text-2xl md:text-4xl font-extrabold tracking-tight mb-3">
+        台灣智慧醫療與健康科技產業儀表板
+      </h1>
+      <p class="max-w-3xl text-sm md:text-base text-slate-300 leading-relaxed">
+        隨著高齡化社會來臨與醫院數位轉型加速，台灣憑藉資通訊 (ICT) 與醫療品質雙重優勢，推動遠距照護、AI 醫學影像、智慧病床與醫院營運管理系統快速成長。本儀表板結合林紀頡（亞東醫院醫護實務 × 資訊科 × 企管系）之跨域視角，呈現市場規模趨勢與競爭格局。
+      </p>
+      <p class="mt-4 text-[11px] text-cyan-200/80">
+        ※ 說明：本頁市場規模與企業佔比為依據公開產業趨勢報告架構整理之<strong>教學示範估算數據</strong>，僅供商業分析與作品集展示用途。
+      </p>
+    </section>
+
+    <!-- 關鍵 KPI 卡片 -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">2024 年市場規模 (估算)</p>
+        <p class="text-2xl font-extrabold mt-1">NT$ 685 億</p>
+        <p class="text-xs text-slate-500 mt-1">涵蓋 AI 輔助診斷與院內系統</p>
+      </div>
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">2026 年預估規模</p>
+        <p class="text-2xl font-extrabold mt-1 text-indigo-600 dark:text-indigo-400">NT$ 892 億</p>
+        <p class="text-xs text-emerald-600 dark:text-emerald-400 mt-1 font-medium">兩年成長幅度 +30.2%</p>
+      </div>
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">2024–2026 預估 CAGR</p>
+        <p class="text-2xl font-extrabold mt-1 text-cyan-600 dark:text-cyan-400">14.1%</p>
+        <p class="text-xs text-slate-500 mt-1">高於整體醫療器材平均成長</p>
+      </div>
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-5 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <p class="text-xs font-medium text-slate-500 dark:text-slate-400">核心成長動能</p>
+        <p class="text-2xl font-extrabold mt-1 text-purple-600 dark:text-purple-400">AI + 遠距照護</p>
+        <p class="text-xs text-slate-500 mt-1">減輕醫護人力負擔為首要目標</p>
+      </div>
+    </section>
+
+    <!-- 雙互動圖表區 -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- 折線圖：市場規模趨勢 -->
+      <div class="lg:col-span-2 bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg font-bold">市場規模成長趨勢 (2022–2026F)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">單位：新台幣億元｜滑鼠懸停檢視各年度詳細數值</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-300">CAGR 14.1%</span>
+        </div>
+        <div class="h-72">
+          <canvas id="marketTrendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- 圓餅圖：主要代表企業市佔 -->
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="mb-4">
+          <h2 class="text-lg font-bold">主要參與企業與生態系佔比</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">教學示範估算結構 (%)</p>
+        </div>
+        <div class="h-72 flex items-center justify-center">
+          <canvas id="shareChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 細分領域長條圖 + 洞察 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm">
+        <h2 class="text-lg font-bold mb-1">2026F 細分應用領域預估規模</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">單位：新台幣億元</p>
+        <div class="h-64">
+          <canvas id="segmentChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-800/80 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+        <h2 class="text-lg font-bold flex items-center gap-2">
+          <i data-lucide="lightbulb" class="w-5 h-5 text-amber-500"></i> 跨領域商業觀察與洞察
+        </h2>
+        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700">
+            <strong class="text-slate-900 dark:text-white">1. 第一線流程痛點驅動採購：</strong>
+            依過往醫院實務觀察，病患移轉、排程追蹤與物資調度高度仰賴團隊即時溝通，導入數位看板與自動化派工可顯著降低失誤與壓力。
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700">
+            <strong class="text-slate-900 dark:text-white">2. ICT 大廠串聯醫院生態系：</strong>
+            研華、華碩、廣達、鴻海等企業正與醫學中心合作建立 AI 影像與生理量測平台，由硬體製造轉型為「軟硬整合訂閱服務」。
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700">
+            <strong class="text-slate-900 dark:text-white">3. 企管與資訊人才成關鍵橋樑：</strong>
+            智慧醫療專案常卡在「技術端不懂臨床流程、醫院端不熟商業模式」，具備跨域背景的人才在專案管理與系統導入上具高度價值。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p>© 2026 林紀頡 (Sam Lin)｜台灣智慧醫療產業趨勢儀表板｜教學示範資料僅供商業分析作品集展示</p>
+  </footer>
+
+  <script>
+    lucide.createIcons();
+
+    let charts = [];
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function isDarkMode() {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    function applyTheme(dark) {
+      document.documentElement.classList.toggle('dark', dark);
+      moonIcon.classList.toggle('hidden', !dark);
+      sunIcon.classList.toggle('hidden', dark);
+      renderCharts();
+    }
+
+    function renderCharts() {
+      charts.forEach(c => c.destroy());
+      charts = [];
+
+      const dark = isDarkMode();
+      const textColor = dark ? '#cbd5e1' : '#334155';
+      const gridColor = dark ? 'rgba(148, 163, 184, 0.15)' : 'rgba(148, 163, 184, 0.25)';
+
+      charts.push(new Chart(document.getElementById('marketTrendChart'), {
+        type: 'line',
+        data: {
+          labels: ['2022', '2023', '2024', '2025E', '2026F'],
+          datasets: [{
+            label: '市場規模（億元）',
+            data: [528, 601, 685, 782, 892],
+            borderColor: '#6366f1',
+            backgroundColor: 'rgba(99, 102, 241, 0.14)',
+            fill: true,
+            tension: 0.35,
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            pointBackgroundColor: '#06b6d4',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: textColor } },
+            tooltip: {
+              callbacks: { label: ctx => ` ${ctx.dataset.label}：NT$ ${ctx.parsed.y} 億` }
+            }
+          },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor }, grid: { color: gridColor }, suggestedMin: 450 }
+          }
+        }
+      }));
+
+      charts.push(new Chart(document.getElementById('shareChart'), {
+        type: 'doughnut',
+        data: {
+          labels: ['研華 (2395)', '華碩 (2357)', '廣達 / 達明', '鴻海健康生態系', '佳世達醫療艦隊', '其他新創與軟體商'],
+          datasets: [{
+            data: [22, 18, 16, 15, 14, 15],
+            backgroundColor: ['#6366f1', '#06b6d4', '#8b5cf6', '#10b981', '#f59e0b', '#94a3b8'],
+            borderWidth: 2,
+            borderColor: dark ? '#1e293b' : '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'bottom', labels: { color: textColor, boxWidth: 12, font: { size: 11 } } },
+            tooltip: { callbacks: { label: ctx => ` ${ctx.label}：${ctx.parsed}%` } }
+          }
+        }
+      }));
+
+      charts.push(new Chart(document.getElementById('segmentChart'), {
+        type: 'bar',
+        data: {
+          labels: ['智慧醫院資訊系統', '遠距照護與生理監測', 'AI 醫學影像輔助', '智慧藥局與自動化', '健康管理 App'],
+          datasets: [{
+            label: '2026F 預估規模（億元）',
+            data: [265, 218, 184, 132, 93],
+            backgroundColor: ['#6366f1', '#06b6d4', '#8b5cf6', '#10b981', '#f59e0b'],
+            borderRadius: 8
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ` NT$ ${ctx.parsed.x} 億元` } }
+          },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor }, grid: { display: false } }
+          }
+        }
+      }));
+    }
+
+    const startDark = localStorage.getItem('theme') === 'dark' ||
+      (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(startDark);
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = !isDarkMode();
+      localStorage.setItem('theme', next ? 'dark' : 'light');
+      applyTheme(next);
+    });
+  </script>
+</body>
+</html>
