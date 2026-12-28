@@ -423,8 +423,8 @@
           plugins: { legend: { labels: { color: textColor } } },
           scales: {
             x: { ticks: { color: textColor }, grid: { display: false } },
-            y: { position: 'left', ticks: { color: textColor, callback: v => v + '%' }, grid: { color: gridColor } },
-            y1: { position: 'right', ticks: { color: textColor, callback: v => v + '%' }, grid: { display: false } }
+            y: { position: 'left', ticks: { color: textColor, callback: v => Number(v).toFixed(1) + '%' }, grid: { color: gridColor } },
+            y1: { position: 'right', ticks: { color: textColor, callback: v => Number(v).toFixed(1) + '%' }, grid: { display: false } }
           }
         }
       });
